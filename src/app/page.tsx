@@ -5,8 +5,8 @@ import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle }
 import { CircuitTrace } from "@/components/layout/circuit-trace";
 import PixelBlast from "@/components/PixelBlast";
 import { eventsData } from "@/data/events";
-import { teamData } from "@/data/team";
 import ScrollReveal from "@/components/ScrollReveal";
+import TeamPreview from "@/components/TeamPreview";
 
 export default function Home() {
   return (
@@ -299,44 +299,9 @@ export default function Home() {
             </p>
           </ScrollReveal>
 
-          {/* Terminal Window */}
-          <div className="w-full max-w-4xl mx-auto bg-[#0d0d0d] rounded-xl overflow-hidden border border-[#222] shadow-2xl text-left">
-            {/* Terminal Top Bar */}
-            <div className="flex items-center gap-2 px-4 py-3 bg-[#161616] border-b border-[#222]">
-              <div className="w-3 h-3 rounded-full bg-[#FF5F56]"></div>
-              <div className="w-3 h-3 rounded-full bg-[#FFBD2E]"></div>
-              <div className="w-3 h-3 rounded-full bg-[#27C93F]"></div>
-              <div className="ml-4 text-xs font-mono text-gray-500">~/ieee-cs/team_2026.json</div>
-            </div>
-            
-            {/* Terminal Content */}
-            <div className="p-6 md:p-8 font-mono text-sm md:text-base leading-relaxed overflow-x-auto text-gray-300">
-              <span className="text-[#B96CFF]">const</span> <span className="text-[#FFB3A0]">team2026</span> = [
-              <div className="pl-4 md:pl-8 py-2">
-                {/* Mentor */}
-                {teamData.filter(m => m.isFacultyAdvisor).map(mentor => (
-                  <div key={mentor.name} className="mb-4 group">
-                    <span className="text-[#8E9CB0]">{"{"}</span><br/>
-                    <span className="pl-4 md:pl-8 text-[#79C0FF]">"role"</span>: <span className="text-[#A5D6FF]">"{mentor.role}"</span>,<br/>
-                    <span className="pl-4 md:pl-8 text-[#79C0FF]">"name"</span>: <span className="text-[#7EE787] font-semibold">"{mentor.name}"</span>,<br/>
-                    <span className="pl-4 md:pl-8 text-[#79C0FF]">"isFacultyAdvisor"</span>: <span className="text-[#FF7B72]">true</span><br/>
-                    <span className="text-[#8E9CB0]">{"},"}</span>
-                  </div>
-                ))}
-                
-                {/* Core Team (Preview limited to Chair and Vice Chair for homepage) */}
-                {teamData.filter(m => !m.isFacultyAdvisor).slice(0,2).map((member, i) => (
-                  <div key={member.name} className="mb-4 group">
-                    <span className="text-[#8E9CB0]">{"{"}</span><br/>
-                    <span className="pl-4 md:pl-8 text-[#79C0FF]">"role"</span>: <span className="text-[#A5D6FF]">"{member.role}"</span>,<br/>
-                    <span className="pl-4 md:pl-8 text-[#79C0FF]">"name"</span>: <span className="text-[#7EE787] font-semibold">"{member.name}"</span><br/>
-                    <span className="text-[#8E9CB0]">{"}"}{i !== 1 ? "," : ""}</span>
-                  </div>
-                ))}
-                <div className="text-[#5C667B]">... // see full team</div>
-              </div>
-              <span className="text-[#8E9CB0]">]</span>;
-            </div>
+          {/* Interactive Code Terminal (Zero Images) */}
+          <div className="w-full mt-10">
+            <TeamPreview />
           </div>
 
           <div className="text-center mt-10">

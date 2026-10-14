@@ -35,7 +35,7 @@ export function Header() {
 
         {/* Center: Navigation */}
         <nav className="hidden lg:flex items-center gap-8 xl:gap-12">
-          {["Home", "About", "Events", "Resources", "Team"].map((item) => {
+          {["Home", "About", "Events", "Hackathons", "Resources", "Team"].map((item) => {
             const itemPath = item === "Home" ? "/" : item === "About" ? "/#about" : `/${item.toLowerCase()}`;
             const isActive = pathname === itemPath || (pathname.startsWith(itemPath) && itemPath !== "/");
             return (
@@ -74,7 +74,7 @@ export function Header() {
             <X className="w-8 h-8" />
           </button>
           <nav className="flex flex-col gap-8 items-center text-center mt-12">
-            {["Home", "About", "Events", "Resources", "Team"].map((item) => (
+            {["Home", "About", "Events", "Hackathons", "Resources", "Team"].map((item) => (
               <Link
                 key={item}
                 href={item === "Home" ? "/" : item === "About" ? "/#about" : `/${item.toLowerCase()}`}

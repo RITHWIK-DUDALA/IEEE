@@ -54,7 +54,7 @@ export function Footer() {
           <div className="md:col-span-6 lg:col-span-4 flex flex-wrap gap-12 sm:gap-16 lg:justify-end">
             <div className="flex flex-col gap-4">
               <span className="text-[10px] tracking-[3px] uppercase text-[#5C667B] font-mono mb-1">Navigate</span>
-              {["Home", "About", "Events", "Team"].map(item => (
+              {["Home", "About", "Events", "Hackathons", "Team"].map(item => (
                 <Link
                   key={item}
                   href={item === "Home" ? "/" : item === "About" ? "/#about" : `/${item.toLowerCase()}`}
@@ -66,13 +66,18 @@ export function Footer() {
             </div>
             <div className="flex flex-col gap-4">
               <span className="text-[10px] tracking-[3px] uppercase text-[#5C667B] font-mono mb-1">Community</span>
-              {["Initiatives", "Resources", "Gallery", "News"].map(item => (
+              {[
+                { name: "Resources", href: "/resources" },
+                { name: "Problem Statements", href: "/problem-statements" },
+                { name: "Gallery", href: "/gallery" },
+                { name: "News", href: "/news" },
+              ].map(item => (
                 <Link
-                  key={item}
-                  href={`/${item.toLowerCase()}`}
+                  key={item.name}
+                  href={item.href}
                   className="text-sm text-[#8E9CB0] hover:text-white transition-colors"
                 >
-                  {item}
+                  {item.name}
                 </Link>
               ))}
             </div>

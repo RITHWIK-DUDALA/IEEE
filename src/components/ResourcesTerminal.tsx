@@ -103,8 +103,25 @@ export function ResourcesTerminal() {
             )}
 
             {output2.length === fullOutput2.length && (
-              <div className="mt-8 flex items-center gap-2">
-                <span className="w-2.5 h-5 bg-[#B96CFF] animate-pulse inline-block"></span>
+              <div className="mt-6 pt-4 border-t border-white/10 flex flex-wrap items-center justify-between gap-4">
+                <div className="text-xs text-gray-400 font-mono">
+                  <span className="text-[#00E5FF]">✔</span> Official Rulebook ready & 45 Problem Statements loaded.
+                </div>
+                <div className="flex flex-wrap items-center gap-2.5">
+                  <a
+                    href="/NEXORA%20RULE.docx"
+                    download="NEXORA RULE.docx"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-[#B96CFF]/15 border border-[#B96CFF]/30 text-xs font-mono text-[#D09BFF] hover:bg-[#B96CFF]/25 hover:text-white transition-colors"
+                  >
+                    download NEXORA_RULE.docx <span className="text-white">↓</span>
+                  </a>
+                  <a
+                    href="/resources/problem-statements"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-[#00E5FF]/15 border border-[#00E5FF]/30 text-xs font-mono text-[#00E5FF] hover:bg-[#00E5FF]/25 hover:text-white transition-colors"
+                  >
+                    open problem_statements <span className="text-white">→</span>
+                  </a>
+                </div>
               </div>
             )}
           </>

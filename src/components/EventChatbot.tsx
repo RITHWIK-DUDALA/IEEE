@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { chatWithEventAssistant } from '@/app/actions/chat';
+import LatticeLoader from './LatticeLoader';
 
 export default function EventChatbot({ rulebookText }: { rulebookText?: string }) {
   const [messages, setMessages] = useState<{ role: 'user' | 'bot'; text: string }[]>([
@@ -52,9 +53,26 @@ export default function EventChatbot({ rulebookText }: { rulebookText?: string }
               <span className="text-[#6366F1] text-xs font-bold">AI</span>
             </div>
             <div className="bg-white/[0.05] text-gray-400 p-3 rounded-2xl rounded-tl-none border border-white/10 text-sm flex gap-1 items-center">
-              <span className="w-1.5 h-1.5 rounded-full bg-gray-500 animate-bounce" style={{ animationDelay: '0ms' }} />
-              <span className="w-1.5 h-1.5 rounded-full bg-gray-500 animate-bounce" style={{ animationDelay: '150ms' }} />
-              <span className="w-1.5 h-1.5 rounded-full bg-gray-500 animate-bounce" style={{ animationDelay: '300ms' }} />
+              <LatticeLoader
+                status="working"
+                label="Thinking"
+                doneLabel="Done in"
+                errorLabel="Failed after"
+                pattern="orbit"
+                grid={3}
+                shape="round"
+                doneColor="#22c55e"
+                errorColor="#ef4444"
+                cellSize={6}
+                gap={2}
+                fontSize={14}
+                step={90}
+                idleOpacity={0.15}
+                glow={false}
+                glowColor=""
+                showTimer
+                color="#f5f5f5"
+              />
             </div>
           </div>
         )}

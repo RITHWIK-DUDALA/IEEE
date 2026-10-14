@@ -1,194 +1,152 @@
+PARTICIPANT RULEBOOK
 
+IEEE CS × IEEE CISHACKATHON
 
+BUILD  •  INTEGRATE  •  DEMONSTRATE
 
+14 October 2026  |  8:30 AM–4:30 PMAmrita Vishwa Vidyapeetham, ChennaiOrganized by IEEE Computer Society × IEEE Computational Intelligence Society
 
+1. Event Overview
 
-
-
-
-
-
-IEEE CS × IEEE CIS HACKATHON
-
-TWO-REVIEW RULEBOOK
-
-Amrita Vishwa Vidyapeetham, Chennai  •  14 October 2026  •  8:30 AM–4:30 PM
-
-1. AT A GLANCE
-
-Format: Offline, one-day hackathon.
+Build a functional, user-facing application that combines full-stack development with a meaningful AI, machine-learning or computational-intelligence component. Teams should demonstrate an integrated solution to a real-world problem—not just a standalone model or website.
 
 Team size: 2–4 members.
 
-Expected participation: Minimum 25 teams.
+IEEE membership is not required.
 
-IEEE membership: Not required unless stated in the final registration notice.
+The hackathon is offline and runs for one day.
 
-Registration: Team formation and registration must be completed before event day.
+All teams that comply with the rules proceed to the final review; there is no elimination at the midpoint review.
 
-Problem statements: Released at the opening.
+A functional prototype is the expected outcome. Production-scale engineering or training a large model from scratch is not required.
 
-2. BUILD REQUIREMENT
+2. Team and Participation Rules
 
-Required: A functional full-stack prototype with a meaningful AI / Computational Intelligence component.
+Complete registration and team formation before event day.
 
-Integration: Frontend + backend + database/API + AI/CI workflow should work together.
+Follow the eligibility scope and participation conditions stated in the official registration notice.
 
-Parallel work: AI and full-stack development may happen in parallel.
+All team members should be able to explain the solution, architecture, AI/CI component and key implementation choices.
 
-Resources: Pretrained models, APIs, public datasets, frameworks and model-building resources are allowed.
+If a day scholar needs to leave campus at or before 3:30 PM, at least one hostel/residential student from that team must remain through the final evaluation and be able to represent the team.
 
-Scope: A working prototype is sufficient; production-scale engineering is not required.
+Follow instructions from the Organizing Committee and respect other teams, judges, volunteers and venue rules.
 
-3. AI / DEVELOPMENT TOOLS
+3. Problem Statements and Build Requirements
 
-Allowed: ChatGPT, Gemini, Grok, GitHub Copilot, AI coding agents, Lovable, Bolt, Hugging Face, TensorFlow, PyTorch, scikit-learn, XGBoost, model APIs, vector databases, public datasets and equivalent resources.
+Problem statements will be released at the opening briefing. Follow the problem-selection or allocation instructions announced by the organizers.
 
-Advanced / premium models: Allowed unless specifically placed on the Organizing Committee's restricted list.
+Your solution should include a usable frontend, backend/API and suitable data storage where relevant.
 
-AI-generated code: Must be understood, reviewed and defensible by the team.
+Include a meaningful AI/ML/computational-intelligence feature and integrate its output into the application.
 
-Not allowed: Complete pre-built solutions, previous hackathon projects submitted as new work, plagiarism, stolen credentials/data or deliberate copying.
+Use the simulator, APIs, datasets and technical instructions provided for your chosen problem, where applicable.
 
-4. TEAM & RESOURCE RULES
+Pretrained models, public datasets, APIs, libraries and frameworks are allowed, subject to the AI-tool policy below.
 
-Templates / libraries / frameworks: Allowed.
+For MedTech challenges, use synthetic or appropriately authorized data. Demonstrations must not be presented as clinically validated diagnosis or treatment.
 
-Existing code: General-purpose components are allowed; a complete pre-developed solution for the chosen problem is not.
+For FinTech challenges, use mock payments and sandbox APIs only. Do not use real payment credentials or bank/card data.
 
-Licensing: Teams are responsible for permitted use of third-party code, datasets, APIs, models and assets.
+4. AI Tools and Academic Integrity
 
-Day scholars: If leaving at or before 3:30 PM, at least one hostel/residential student from the team must remain through final evaluation and represent the team.
+AI assistants and coding tools—including ChatGPT, Gemini, Grok, GitHub Copilot and AI coding agents—may be used, subject to any restricted-tool notice issued by the Organizing Committee.
 
-Breaks: Teams may continue working during tea/lunch breaks if permitted by the venue/Organizing Committee.
+Advanced or premium models are allowed unless specifically listed as restricted by the Organizing Committee. Any restricted list communicated before the event must be followed.
 
-5. SUBMISSION
+You are responsible for understanding, reviewing and testing AI-generated code. Judges may ask any team member to explain it.
 
-Required: GitHub repository with source code and a clear README.
+General-purpose templates, libraries and reusable components are permitted. Complete pre-built solutions for the selected problem are not.
 
-Deployment: Working deployment link where available; localhost/demo setup is acceptable when deployment is impractical.
+Do not submit previous hackathon projects as new work, plagiarize, deliberately copy another team, or use stolen credentials or data.
 
-Deadline: Submit before the final review begins.
+Give appropriate attribution to third-party code, models, datasets and assets, and respect their licences.
 
-Evaluation readiness: All members should be able to explain the architecture, AI/CI component, integration and key implementation choices.
+Do not commit API keys, passwords, private keys or other secrets to your repository.
 
-6. EVALUATION
+5. Event Schedule
 
-No elimination: All teams proceed to the final review.
+TIME
 
-Midpoint Review — 30
+ACTIVITY
 
-Criterion
+8:30–8:45 AM
 
-Marks
+Opening ceremony and welcome
 
-Problem Understanding
+8:45–9:00 AM
 
-5
+Rules, evaluation and problem-statement briefing
 
-Solution Architecture
+9:00–9:30 AM
 
-5
+Opening technical quiz 
 
-AI / Computational Intelligence Approach
+9:30–10:30 AM
 
-10
+Problem analysis and development
 
-Prototype / Development Progress
+10:30–10:45 AM
 
-5
+Tea break
 
-Innovation & Feasibility
+10:45 AM–12:00 PM
 
-5
+Midpoint project review 
 
-Final Review — 60
+12:00–12:30 PM
 
-Criterion
+Lunch break
 
-Marks
+12:30–3:30 PM
 
-Problem Understanding & Relevance
+Development, integration and testing
 
-8
+3:30–4:20 PM
 
-AI / Computational Intelligence Component
+Final demo and evaluation 
 
-12
+4:20–4:30 PM
 
-Full-Stack Implementation
+Closing and submission confirmation
 
-14
+The scheduled development for optimal use . THIS IS SUBJECTIVE TO CHANGES 
 
-AI Model–Application Integration
+6. Submission Requirements
 
-4
+Submit a GitHub repository containing your source code and a clear README before the final review begins at 3:30 PM.
 
-Innovation & Creativity
+The README should include setup/run instructions, solution overview, architecture, key features, AI/CI approach, required APIs or data, and known limitations.
 
-7
+Provide a working deployment link where available. If deployment is impractical, a documented local demo is acceptable.
 
-Functionality & User Experience
+Test the application before your final review and ensure the demo is ready to run.
 
-5
+Do not include secrets or sensitive personal data in the repository.
 
-Demo & Presentation
+7. Demo and Conduct
 
-10
+Be ready to demonstrate the working core features and explain how the AI/CI component connects to the application.
 
-7. SCHEDULE
+Accurately disclose the use of pretrained models, external APIs, datasets and AI-assisted tools.
 
-Time
+Cybersecurity challenges must be tested only in your own simulator or an explicitly authorized environment.
 
-Activity
+Do not upload confidential or sensitive data to public AI tools or external services without authorization.
 
-8:30–8:45
+The Organizing Committee may investigate suspected violations. Plagiarism, prohibited tool use, unauthorized access or deliberate misconduct may result in penalties, including disqualification.
 
-Opening Ceremony & Welcome
+8. Results
 
-8:45–9:00
+Scores will be consolidated and verified after the hackathon.
 
-Briefing, Rules, Evaluation & Problem-Statement Instructions
+Winners will not be announced on 14 October 2026.
 
-9:00–9:30
+The Top 3 teams are scheduled to be announced on 16 October 2026 during the conclusion of IEEE Day.
 
-Round 1 — Technical Quiz (10)
+9. Participant Support
 
-9:30–10:30
+Follow the official event communication channel and instructions provided by the Organizing Committee for venue updates, simulator access, technical support and any rule clarifications. Any official amendment to the rules will be communicated to all teams.
 
-Development / Problem Analysis / AI + Full-Stack Work
-
-10:30–10:45
-
-Tea Break
-
-10:45–12:00
-
-Round 2 — Midpoint Review (30)
-
-12:00–12:30
-
-Lunch Break
-
-12:30–3:30
-
-Final Development, Integration & Testing
-
-3:30–4:20
-
-Round 3 — Final Demo & Evaluation (60)
-
-4:20–4:30
-
-Closing & Submission Confirmation
-
-8. RESULTS
-
-Hackathon day: Winners are not announced on 14 October.
-
-Final results: Scores are consolidated and verified after the event.
-
-Top 3: Formally announced on 15 October 2026 during the conclusion of IEEE Day.
-
-BUILD • INTEGRATE • DEMONSTRATE
+IEEE COMPUTER SOCIETY × IEEE COMPUTATIONAL INTELLIGENCE SOCIETY
 

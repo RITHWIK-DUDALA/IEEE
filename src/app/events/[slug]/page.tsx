@@ -6,10 +6,14 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft, Calendar, MapPin, Clock } from "lucide-react";
 import CrystalizedBall from "./CrystalizedBall";
-import { eventsData } from "@/data/events";
+import { eventsData, findEventBySlug } from "@/data/events";
 import EventChatbot from "@/components/EventChatbot";
 import { safeRulebookText } from "@/data/rulebook";
 import TechText from "@/components/TechText";
+import SplitFlapText from "@/components/SplitFlapText";
+import EventLikeButton from "@/components/EventLikeButton";
+
+import RegistrationsClosedScreen from "@/components/RegistrationsClosedScreen";
 
 const CountdownTimer = ({ targetDate }: { targetDate: string }) => {
   const [timeLeft, setTimeLeft] = useState({ days: 0, hours: 0, minutes: 0, seconds: 0 });
@@ -38,25 +42,41 @@ const CountdownTimer = ({ targetDate }: { targetDate: string }) => {
   }, [targetDate]);
 
   return (
-    <div className="flex gap-2 sm:gap-4 mt-8 mb-4 p-4 sm:p-6 bg-white/[0.02] border border-[#00E5FF]/20 rounded-2xl w-full sm:w-fit max-w-full items-center justify-between sm:justify-start">
-      <div className="flex flex-col items-center min-w-[45px] sm:min-w-[60px]">
-        <div className="text-2xl sm:text-3xl font-bold text-[#00E5FF]">{timeLeft.days}</div>
-        <div className="text-[9px] sm:text-[10px] text-gray-400 uppercase tracking-widest mt-1">Days</div>
+    <div className="flex flex-wrap items-center gap-4 sm:gap-6 mt-8 mb-4">
+      <div className="flex flex-col items-center gap-2">
+        <SplitFlapText
+          text={String(timeLeft.days).padStart(2, '0')}
+          flipDuration={0.12} stagger={0} cycleDelay={1000} charset="numeric" flipsPerChar={1}
+          tileColor="#111111" textColor="#ffffff" tileRadius={8} gap={4} fontSize={32} padTo={2}
+        />
+        <span className="text-[10px] text-gray-400 uppercase tracking-widest font-mono">Days</span>
       </div>
-      <div className="text-xl sm:text-2xl text-[#00E5FF]/40 font-light mb-4 sm:mb-4">:</div>
-      <div className="flex flex-col items-center min-w-[45px] sm:min-w-[60px]">
-        <div className="text-2xl sm:text-3xl font-bold text-[#00E5FF]">{timeLeft.hours}</div>
-        <div className="text-[9px] sm:text-[10px] text-gray-400 uppercase tracking-widest mt-1">Hours</div>
+      <div className="text-2xl text-white/20 font-light mb-6">:</div>
+      <div className="flex flex-col items-center gap-2">
+        <SplitFlapText
+          text={String(timeLeft.hours).padStart(2, '0')}
+          flipDuration={0.12} stagger={0} cycleDelay={1000} charset="numeric" flipsPerChar={1}
+          tileColor="#111111" textColor="#ffffff" tileRadius={8} gap={4} fontSize={32} padTo={2}
+        />
+        <span className="text-[10px] text-gray-400 uppercase tracking-widest font-mono">Hours</span>
       </div>
-      <div className="text-xl sm:text-2xl text-[#00E5FF]/40 font-light mb-4 sm:mb-4">:</div>
-      <div className="flex flex-col items-center min-w-[45px] sm:min-w-[60px]">
-        <div className="text-2xl sm:text-3xl font-bold text-[#00E5FF]">{timeLeft.minutes}</div>
-        <div className="text-[9px] sm:text-[10px] text-gray-400 uppercase tracking-widest mt-1">Mins</div>
+      <div className="text-2xl text-white/20 font-light mb-6">:</div>
+      <div className="flex flex-col items-center gap-2">
+        <SplitFlapText
+          text={String(timeLeft.minutes).padStart(2, '0')}
+          flipDuration={0.12} stagger={0} cycleDelay={1000} charset="numeric" flipsPerChar={1}
+          tileColor="#111111" textColor="#ffffff" tileRadius={8} gap={4} fontSize={32} padTo={2}
+        />
+        <span className="text-[10px] text-gray-400 uppercase tracking-widest font-mono">Mins</span>
       </div>
-      <div className="text-xl sm:text-2xl text-[#00E5FF]/40 font-light mb-4 sm:mb-4">:</div>
-      <div className="flex flex-col items-center min-w-[45px] sm:min-w-[60px]">
-        <div className="text-2xl sm:text-3xl font-bold text-[#00E5FF]">{timeLeft.seconds}</div>
-        <div className="text-[9px] sm:text-[10px] text-gray-400 uppercase tracking-widest mt-1">Secs</div>
+      <div className="text-2xl text-white/20 font-light mb-6">:</div>
+      <div className="flex flex-col items-center gap-2">
+        <SplitFlapText
+          text={String(timeLeft.seconds).padStart(2, '0')}
+          flipDuration={0.12} stagger={0} cycleDelay={1000} charset="numeric" flipsPerChar={1}
+          tileColor="#111111" textColor="#ffffff" tileRadius={8} gap={4} fontSize={32} padTo={2}
+        />
+        <span className="text-[10px] text-gray-400 uppercase tracking-widest font-mono">Secs</span>
       </div>
     </div>
   );
@@ -65,18 +85,23 @@ const CountdownTimer = ({ targetDate }: { targetDate: string }) => {
 export default function EventDetailedPage() {
   const params = useParams();
   const slug = params.slug as string;
-  const event = eventsData.find(e => e.slug === slug);
+  const event = findEventBySlug(slug);
 
   if (!event) {
+    return <RegistrationsClosedScreen />;
+  }
+
+  // Signal Sabotage: no details disclosed, registrations are closed
+  if (event.slug === "signal-sabotage") {
     return (
-      <div className="min-h-screen flex items-center justify-center pt-24 text-white">
-        <div className="text-center">
-          <h1 className="text-3xl font-bold mb-4">Event Not Found</h1>
-          <Link href="/events" className="text-[#00E5FF] hover:underline">
-            ← Back to Events
-          </Link>
-        </div>
-      </div>
+      <RegistrationsClosedScreen
+        eventTitle="Signal Sabotage"
+        eventDate="October 14, 2026"
+        venue="Main Campus"
+        time="8:30 AM - 3:00 PM"
+        organizers="IEEE Student Branch"
+        customMessage="Registrations for Signal Sabotage are officially closed. Challenge briefs and rules will be revealed directly to registered participants on event day."
+      />
     );
   }
 
@@ -98,8 +123,13 @@ export default function EventDetailedPage() {
                 <Calendar className="w-4 h-4 mr-2" /> {new Date(event.date).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}
               </span>
               <span className="flex items-center text-gray-400 text-sm">
-                <Clock className="w-4 h-4 mr-1.5" /> 9:00 AM - 4:00 PM
+                <Clock className="w-4 h-4 mr-1.5" /> {event.time || "8:30 AM - 3:00 PM"}
               </span>
+              {event.venue && (
+                <span className="flex items-center text-gray-400 text-sm">
+                  <MapPin className="w-4 h-4 mr-1.5" /> {event.venue}
+                </span>
+              )}
             </div>
 
             {event.slug === 'nexora-hackathon' ? (
@@ -129,7 +159,7 @@ export default function EventDetailedPage() {
                 />
               </div>
             ) : (
-              <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-8 tracking-tight">
+              <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-6 tracking-tight">
                 {event.title}
               </h1>
             )}
@@ -150,26 +180,111 @@ export default function EventDetailedPage() {
               </div>
             )}
 
-            <div className="prose prose-invert prose-p:text-[#8E9CB0] prose-p:leading-relaxed prose-p:text-lg mb-10">
-              <p className="whitespace-pre-wrap">{event.description || event.summary}</p>
+            {event.slug === 'ieee-shark-tank' && (
+              <div className="space-y-6 mb-10">
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="px-3 py-1 rounded-full text-xs font-mono font-bold bg-[#FFB800]/10 text-[#FFE082] border border-[#FFB800]/30">
+                    IEEE CASS × SPS × WIE
+                  </span>
+                  <span className="px-3 py-1 rounded-full text-xs font-mono bg-white/10 text-gray-300">
+                    Prize Pool: 6k
+                  </span>
+                  <span className="px-3 py-1 rounded-full text-xs font-mono bg-white/10 text-gray-300">
+                    Team Size: 2-4
+                  </span>
+                  <span className="px-3 py-1 rounded-full text-xs font-mono bg-white/10 text-gray-300">
+                    Fee: ₹50 / team
+                  </span>
+                </div>
+
+                {/* 3 Rounds Visual Cards */}
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
+                  <div className="p-4 rounded-2xl bg-white/[0.03] border border-white/5 hover:border-[#FFB800]/30 transition-all">
+                    <div className="text-2xl mb-2">🧠</div>
+                    <div className="text-[10px] font-mono uppercase tracking-wider text-[#FFB800] font-semibold">ROUND 1</div>
+                    <div className="text-base font-bold text-white">ENGINEER</div>
+                    <p className="text-xs text-gray-400 mt-1">Design & ideation</p>
+                  </div>
+                  <div className="p-4 rounded-2xl bg-white/[0.03] border border-white/5 hover:border-[#00E5FF]/30 transition-all">
+                    <div className="text-2xl mb-2">🛠️</div>
+                    <div className="text-[10px] font-mono uppercase tracking-wider text-[#00E5FF] font-semibold">ROUND 2</div>
+                    <div className="text-base font-bold text-white">BUILD</div>
+                    <p className="text-xs text-gray-400 mt-1">Circuit implementation</p>
+                  </div>
+                  <div className="p-4 rounded-2xl bg-white/[0.03] border border-white/5 hover:border-rose-400/30 transition-all">
+                    <div className="text-2xl mb-2">⚡</div>
+                    <div className="text-[10px] font-mono uppercase tracking-wider text-rose-400 font-semibold">ROUND 3</div>
+                    <div className="text-base font-bold text-white">SURVIVE</div>
+                    <p className="text-xs text-gray-400 mt-1">Pitch & stress defense</p>
+                  </div>
+                </div>
+
+                {/* Coordinators Contact List */}
+                <div className="pt-2">
+                  <div className="text-xs font-mono uppercase tracking-widest text-gray-400 mb-3">
+                    Event Coordinators
+                  </div>
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    {event.contacts?.map((c) => (
+                      <div key={c.name} className="p-3.5 rounded-xl bg-white/[0.02] border border-white/5 hover:border-white/15 transition-all">
+                        <div className="text-sm font-semibold text-white">{c.name}</div>
+                        <a href={`tel:${c.phone.replace(/[^0-9+]/g, '')}`} className="text-xs text-[#00E5FF] hover:underline font-mono block mt-1">
+                          {c.phone}
+                        </a>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {event.slug === 'nexora-hackathon' && (
+              <div className="prose prose-invert prose-p:text-[#8E9CB0] prose-p:leading-relaxed prose-p:text-lg mb-10">
+                <p className="whitespace-pre-wrap">{event.description || event.summary}</p>
+              </div>
+            )}
+
+            <div className="flex flex-wrap items-center gap-4 mt-2">
+              {event.isRegistrationClosed ? (
+                <div className="px-8 py-4 rounded-full bg-rose-500/15 border border-rose-500/30 text-rose-300 font-semibold cursor-not-allowed inline-flex items-center gap-2">
+                  <span className="w-2 h-2 rounded-full bg-rose-400 animate-pulse"></span>
+                  Registrations Closed
+                </div>
+              ) : (
+                <a 
+                  href={event.registrationUrl} 
+                  target="_blank" 
+                  rel="noopener noreferrer" 
+                  className="px-8 py-4 rounded-full bg-[#00E5FF] text-[#171020] font-semibold hover:bg-[#80D8FF] transition-colors shadow-[0_0_20px_rgba(0,229,255,0.3)] inline-block text-center"
+                >
+                  Register Now
+                </a>
+              )}
+              {event.slug === 'nexora-hackathon' && (
+                <>
+                  <Link
+                    href="/hackathons/problem-statements"
+                    className="px-6 py-4 rounded-full bg-white/10 border border-white/20 text-white font-semibold hover:bg-white/20 hover:border-[#00E5FF]/40 transition-colors inline-block text-center"
+                  >
+                    Problem Statements (45)
+                  </Link>
+                  <a
+                    href="/NEXORA%20RULE.docx"
+                    download="NEXORA RULE.docx"
+                    className="px-6 py-4 rounded-full bg-[#B96CFF]/15 border border-[#B96CFF]/30 text-[#D09BFF] font-semibold hover:bg-[#B96CFF]/25 hover:text-white transition-colors inline-block text-center"
+                  >
+                    Rules (.docx)
+                  </a>
+                </>
+              )}
+              <EventLikeButton eventId={event.slug} initialCount={1204} />
             </div>
 
-            <div className="flex flex-wrap gap-4">
-              <a 
-                href={event.registrationUrl} 
-                target="_blank" 
-                rel="noopener noreferrer" 
-                className="px-8 py-4 rounded-full bg-[#00E5FF] text-[#171020] font-semibold hover:bg-[#80D8FF] transition-colors shadow-[0_0_20px_rgba(0,229,255,0.3)] inline-block text-center"
-              >
-                Register Now
-              </a>
-            </div>
-
-            <CountdownTimer targetDate={event.slug === 'nexora-hackathon' ? '2026-10-14T09:00:00' : '2026-10-15T09:00:00'} />
+            <CountdownTimer targetDate={event.date || '2026-10-14T08:30:00'} />
           </div>
 
           {/* Right Column: Crystalized Ball Component & Chatbot */}
-          <div className="relative flex flex-col items-center lg:col-span-5 lg:sticky lg:top-24 h-[calc(100vh-8rem)]">
+          <div className="relative flex flex-col items-center lg:col-span-5 lg:sticky lg:top-24 h-auto lg:h-[calc(100vh-8rem)]">
             <div className="w-full max-w-[400px] h-[250px] lg:h-[350px] relative shrink-0 animate-continuous-hue">
               <CrystalizedBall
                 preset="plasma"
@@ -196,10 +311,23 @@ export default function EventDetailedPage() {
                 paused={false}
               />
             </div>
-            {/* Interactive Chatbot */}
-            <div className="w-full">
-              <EventChatbot rulebookText={safeRulebookText} />
-            </div>
+            {/* Interactive Chatbot only for Nexora */}
+            {event.slug === 'nexora-hackathon' ? (
+              <div className="w-full">
+                <EventChatbot rulebookText={safeRulebookText} />
+              </div>
+            ) : (
+              <div className="w-full p-6 rounded-2xl bg-white/[0.02] border border-white/5 backdrop-blur-md text-left mt-4">
+                <div className="flex items-center gap-2 text-rose-300 text-xs font-mono uppercase tracking-wider mb-2">
+                  <span className="w-2 h-2 rounded-full bg-rose-400 animate-pulse" />
+                  Notice to Participants
+                </div>
+                <h4 className="text-white font-semibold text-base mb-1">Registrations are Closed</h4>
+                <p className="text-xs text-gray-400 leading-relaxed">
+                  Teams participating in this track should arrive at {event.venue || "AB006 & AB007"} at {event.time?.split("-")[0] || "8:30 AM"}. Ensure all team members carry their student IDs.
+                </p>
+              </div>
+            )}
           </div>
         </div>
       </div>

@@ -5,6 +5,7 @@ import { ArrowRight, Calendar, MousePointer2, ArrowDown, X } from "lucide-react"
 import dynamic from "next/dynamic";
 import { eventsData } from "@/data/events";
 import Link from "next/link";
+import SnakeGame from "@/components/SnakeGame";
 
 const LaserFlow = dynamic(() => import("./LaserFlow"), { ssr: false });
 
@@ -186,42 +187,66 @@ export default function EventsHeroFull() {
             </button>
 
             {/* Left: Calendar Grid */}
-            <div className="p-8 flex-1 border-b md:border-b-0 md:border-r border-white/10">
+            <div className="p-8 flex-1 border-b md:border-b-0 md:border-r border-white/10 relative">
               <div className="flex justify-between items-center mb-8">
                 <h3 className="text-2xl font-bold text-white">October 2026</h3>
+                <button 
+                  onClick={() => {
+                    const snakeEl = document.getElementById('snake-game-container');
+                    const calEl = document.getElementById('calendar-grid-container');
+                    if (snakeEl && calEl) {
+                      const isShowing = snakeEl.style.display === 'flex';
+                      snakeEl.style.display = isShowing ? 'none' : 'flex';
+                      calEl.style.display = isShowing ? 'block' : 'none';
+                    }
+                  }}
+                  className="text-white/40 hover:text-[#00E5FF] transition-colors p-2 rounded-full hover:bg-white/5"
+                  title="Play Snake"
+                >
+                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M6 12L10 12M14 12L18 12M12 6L12 10M12 14L12 18"/><rect x="2" y="2" width="20" height="20" rx="4"/></svg>
+                </button>
               </div>
               
-              <div className="grid grid-cols-7 gap-2 mb-4">
-                {['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].map(day => (
-                  <div key={day} className="text-center text-xs font-semibold text-[#8E9CB0] uppercase tracking-wider">{day}</div>
-                ))}
+              <div id="calendar-grid-container">
+                <div className="grid grid-cols-7 gap-2 mb-4">
+                  {['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].map(day => (
+                    <div key={day} className="text-center text-xs font-semibold text-[#8E9CB0] uppercase tracking-wider">{day}</div>
+                  ))}
+                </div>
+
+                <div className="grid grid-cols-7 gap-2">
+                  {blanks.map(b => (
+                    <div key={`blank-${b}`} className="aspect-square rounded-xl bg-white/[0.01]"></div>
+                  ))}
+                  {days.map(d => {
+                    // Check if there is an event on this day (Oct 2026)
+                    const hasEvent = eventsData.some(e => new Date(e.date).getDate() === d && new Date(e.date).getMonth() === 9);
+                    return (
+                      <div 
+                        key={`day-${d}`} 
+                        className={`aspect-square rounded-xl flex items-center justify-center text-sm font-medium transition-all ${hasEvent ? 'bg-[#00E5FF]/20 border border-[#00E5FF]/50 text-white cursor-pointer hover:bg-[#00E5FF]/30 hover:scale-105 shadow-[0_0_15px_rgba(0,229,255,0.2)]' : 'bg-white/[0.03] text-gray-400 hover:bg-white/10 cursor-default'}`}
+                      >
+                        {d}
+                      </div>
+                    );
+                  })}
+                </div>
               </div>
 
-              <div className="grid grid-cols-7 gap-2">
-                {blanks.map(b => (
-                  <div key={`blank-${b}`} className="aspect-square rounded-xl bg-white/[0.01]"></div>
-                ))}
-                {days.map(d => {
-                  // Check if there is an event on this day (Oct 2026)
-                  const hasEvent = eventsData.some(e => new Date(e.date).getDate() === d && new Date(e.date).getMonth() === 9);
-                  return (
-                    <div 
-                      key={`day-${d}`} 
-                      className={`aspect-square rounded-xl flex items-center justify-center text-sm font-medium transition-all ${hasEvent ? 'bg-[#00E5FF]/20 border border-[#00E5FF]/50 text-white cursor-pointer hover:bg-[#00E5FF]/30 hover:scale-105 shadow-[0_0_15px_rgba(0,229,255,0.2)]' : 'bg-white/[0.03] text-gray-400 hover:bg-white/10 cursor-default'}`}
-                    >
-                      {d}
-                    </div>
-                  );
-                })}
+              <div id="snake-game-container" style={{ display: 'none' }} className="w-full h-full items-center justify-center pb-8 pt-4">
+                <SnakeGame />
               </div>
             </div>
 
             {/* Right: Upcoming Events List */}
-            <div className="p-8 w-full md:w-[350px] bg-white/[0.02]">
-              <h4 className="text-lg font-semibold text-white mb-6 flex items-center gap-2">
-                <Calendar className="w-5 h-5 text-[#00E5FF]" /> Event Details
-              </h4>
-              <div className="space-y-4">
+            <div className="p-8 w-full md:w-[350px] bg-white/[0.02] flex flex-col max-h-[80vh] overflow-y-auto">
+              <div className="flex items-center justify-between mb-6">
+                <h4 className="text-lg font-semibold text-white flex items-center gap-2">
+                  <Calendar className="w-5 h-5 text-[#00E5FF]" /> Event Details
+                </h4>
+              </div>
+
+              <div id="events-list-container" className="space-y-4">
                 {eventsData.filter(e => new Date(e.date).getMonth() === 9).map(e => (
                   <div key={e.slug} className="p-4 rounded-2xl bg-white/5 border border-white/10 hover:border-[#00E5FF]/40 transition-colors">
                     <div className="text-xs text-[#00E5FF] font-mono mb-2">OCT {new Date(e.date).getDate()}, 2026</div>

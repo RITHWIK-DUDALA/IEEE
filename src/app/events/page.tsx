@@ -6,6 +6,7 @@ import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/componen
 import { eventsData } from "@/data/events";
 import EventsHeroFull from "@/components/EventsHeroFull";
 import EventsNavbar from "@/components/EventsNavbar";
+import EventLikeButton from "@/components/EventLikeButton";
 
 export const metadata = {
   title: "Events | Organization",
@@ -27,35 +28,71 @@ export default function EventsPage() {
             <Calendar className="w-3.5 h-3.5 mr-2" />
             {new Date(event.date).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}
           </div>
-          <div className="flex items-center px-2 py-0.5 rounded text-[9px] md:text-[10px] font-bold tracking-wider text-[#171020] bg-gradient-to-r from-[#00E5FF] to-[#0088FF] uppercase">
-            IEEE CS × IEEE CIS
-          </div>
+          {!event.isComingSoon && (
+            <div className="flex items-center px-2 py-0.5 rounded text-[9px] md:text-[10px] font-bold tracking-wider text-[#171020] bg-gradient-to-r from-[#00E5FF] to-[#0088FF] uppercase">
+              {event.organizerBadge || "IEEE CS × IEEE CIS"}
+            </div>
+          )}
         </div>
-        <h3 className={`font-semibold text-white mb-3 md:mb-4 ${isFeatured ? 'text-2xl md:text-3xl' : 'text-xl line-clamp-2'}`}>{event.title}</h3>
-        
-        {event.slug === 'nexora-hackathon' && (
-          <div className="flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-6 mb-6 w-fit relative z-10">
-            <div className="flex items-center gap-3 relative">
-              {/* Yellow backlighting for CS */}
-              <div className="absolute top-1/2 left-4 -translate-x-1/2 -translate-y-1/2 w-12 h-12 bg-[#FFB800] opacity-20 blur-xl rounded-full -z-10"></div>
-              <Image src="/cs.webp" alt="IEEE CS" width={40} height={40} className="w-8 h-auto object-contain relative z-10" />
-              <span className="text-xs md:text-sm text-gray-300 font-medium leading-tight relative z-10">IEEE Computer<br/>Society</span>
+        {event.isComingSoon ? (
+          <>
+            <h3 className={`font-semibold text-white/50 italic mb-3 md:mb-4 ${isFeatured ? 'text-2xl md:text-3xl' : 'text-xl'}`}>Coming Soon</h3>
+            <p className={`text-[#8E9CB0]/50 italic leading-relaxed mb-8 flex-1 ${isFeatured ? 'text-base' : 'text-sm'}`}>Event details are currently classified. More information will be revealed shortly.</p>
+            <div className="relative inline-flex items-center justify-center w-fit cursor-not-allowed group rounded-full">
+              {/* Outer glowing effect */}
+              <div className="absolute inset-0 rounded-full bg-gradient-to-r from-[#00E5FF] to-[#0088FF] blur-md opacity-40 group-hover:opacity-70 transition-opacity duration-500"></div>
+              
+              {/* Spinning border container */}
+              <div className="relative inline-flex items-center justify-center overflow-hidden rounded-full p-[2px]">
+                <span className="absolute inset-[-1000%] animate-[spin_2s_linear_infinite] bg-[conic-gradient(from_90deg_at_50%_50%,transparent_0%,#00E5FF_50%,transparent_100%)]" />
+                <div className="relative inline-flex items-center justify-center px-6 py-3 rounded-full bg-[#161616] text-sm font-medium text-white w-full h-full">
+                  Coming Soon
+                </div>
+              </div>
             </div>
-            <span className="hidden sm:inline-block text-[#555] font-light text-lg">×</span>
-            <div className="flex items-center gap-3 relative">
-              {/* Blue backlighting for CIS */}
-              <div className="absolute top-1/2 left-4 -translate-x-1/2 -translate-y-1/2 w-12 h-12 bg-[#00AEEF] opacity-20 blur-xl rounded-full -z-10"></div>
-              <Image src="/ciis%20final.webp" alt="IEEE CIS" width={40} height={40} className="w-8 h-auto object-contain relative z-10" />
-              <span className="text-xs md:text-sm text-gray-300 font-medium leading-tight relative z-10">IEEE Computational<br/>Intelligence Society</span>
-            </div>
-          </div>
-        )}
+          </>
+        ) : (
+          <>
+            <h3 className={`font-semibold text-white mb-3 md:mb-4 ${isFeatured ? 'text-2xl md:text-3xl' : 'text-xl line-clamp-2'}`}>{event.title}</h3>
+            
+            {event.slug === 'nexora-hackathon' && (
+              <div className="flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-6 mb-6 w-fit relative z-10">
+                <div className="flex items-center gap-3 relative">
+                  {/* Yellow backlighting for CS */}
+                  <div className="absolute top-1/2 left-4 -translate-x-1/2 -translate-y-1/2 w-12 h-12 bg-[#FFB800] opacity-20 blur-xl rounded-full -z-10"></div>
+                  <Image src="/cs.webp" alt="IEEE CS" width={40} height={40} className="w-8 h-auto object-contain relative z-10" />
+                  <span className="text-xs md:text-sm text-gray-300 font-medium leading-tight relative z-10">IEEE Computer<br/>Society</span>
+                </div>
+                <span className="hidden sm:inline-block text-[#555] font-light text-lg">×</span>
+                <div className="flex items-center gap-3 relative">
+                  {/* Blue backlighting for CIS */}
+                  <div className="absolute top-1/2 left-4 -translate-x-1/2 -translate-y-1/2 w-12 h-12 bg-[#00AEEF] opacity-20 blur-xl rounded-full -z-10"></div>
+                  <Image src="/ciis%20final.webp" alt="IEEE CIS" width={40} height={40} className="w-8 h-auto object-contain relative z-10" />
+                  <span className="text-xs md:text-sm text-gray-300 font-medium leading-tight relative z-10">IEEE Computational<br/>Intelligence Society</span>
+                </div>
+              </div>
+            )}
 
-        <p className={`text-[#8E9CB0] leading-relaxed mb-8 flex-1 ${isFeatured ? 'text-base line-clamp-4' : 'text-sm line-clamp-3'}`}>{isFeatured ? event.description : event.summary}</p>
-        
-        <Link href={`/events/${event.slug}`} className="inline-flex items-center justify-center px-6 py-3 rounded-full bg-[#00E5FF] border border-[#00E5FF] text-sm font-medium text-[#171020] hover:bg-[#80D8FF] hover:border-[#80D8FF] transition-all w-fit">
-          View Event <ArrowRight className="w-4 h-4 ml-1.5 transition-transform" />
-        </Link>
+            <p className={`text-[#8E9CB0] leading-relaxed mb-8 flex-1 ${isFeatured ? 'text-base line-clamp-4' : 'text-sm line-clamp-3'}`}>{isFeatured ? event.description : event.summary}</p>
+            
+            <div className="flex flex-wrap items-center justify-between mt-auto pt-4 w-full gap-3">
+              <div className="flex flex-wrap items-center gap-3">
+                <Link href={`/events/${event.slug}`} className="inline-flex items-center justify-center px-6 py-3 rounded-full bg-[#00E5FF] border border-[#00E5FF] text-sm font-medium text-[#171020] hover:bg-[#80D8FF] hover:border-[#80D8FF] transition-all w-fit">
+                  View Event <ArrowRight className="w-4 h-4 ml-1.5 transition-transform" />
+                </Link>
+                {event.isRegistrationClosed && (
+                  <Link href={`/events/${event.slug}`} className="relative inline-flex items-center justify-center w-fit group rounded-full">
+                    <div className="relative inline-flex items-center justify-center px-5 py-2.5 rounded-full bg-rose-500/15 border border-rose-500/30 text-xs font-semibold text-rose-300 hover:bg-rose-500/25 transition-all w-full h-full">
+                      <span className="w-1.5 h-1.5 rounded-full bg-rose-400 mr-2 animate-pulse" />
+                      Registrations Closed
+                    </div>
+                  </Link>
+                )}
+              </div>
+              <EventLikeButton eventId={event.slug} initialCount={1204} />
+            </div>
+          </>
+        )}
       </div>
     </div>
   );
