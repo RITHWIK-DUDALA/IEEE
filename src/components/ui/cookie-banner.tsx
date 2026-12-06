@@ -32,7 +32,7 @@ export function CookieBanner() {
   if (!isVisible) return null;
 
   return (
-    <div className="fixed inset-0 z-[100] bg-[#0B0912]/60 backdrop-blur-sm flex items-center justify-center p-4 animate-in fade-in duration-300">
+    <div className="fixed inset-0 z-[100] bg-black/60 backdrop-blur-sm flex items-center justify-center p-4 animate-in fade-in duration-300">
       <div 
         className="relative max-w-[500px] w-full bg-white border border-gray-100 rounded-2xl p-8 shadow-2xl flex flex-col gap-6 items-center text-center animate-in zoom-in-95 duration-300"
         style={{

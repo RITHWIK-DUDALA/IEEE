@@ -729,7 +729,7 @@ export default function ProblemStatementsView({
           {/* Modal Container */}
           <div
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-2xl bg-[#0E0C18] border border-white/15 rounded-3xl p-6 sm:p-8 shadow-[0_0_80px_rgba(0,0,0,0.9)] relative animate-in fade-in zoom-in-95 duration-200 max-h-[90vh] overflow-y-auto my-auto"
+            className="w-full max-w-2xl bg-black border border-white/15 rounded-3xl p-6 sm:p-8 shadow-[0_0_80px_rgba(0,0,0,0.9)] relative animate-in fade-in zoom-in-95 duration-200 max-h-[90vh] overflow-y-auto my-auto"
           >
             {/* Top Bar: Aligned Header & Close Button */}
             <div className="flex items-center justify-between gap-4 pb-4 mb-5 border-b border-white/10">

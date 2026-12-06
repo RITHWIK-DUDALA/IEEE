@@ -8,7 +8,7 @@ export default function EventsHero() {
 
   return (
     <div 
-      className="relative overflow-hidden bg-[#120F17] w-full h-screen mb-12"
+      className="relative overflow-hidden bg-black w-full h-screen mb-12"
       onMouseMove={(e) => {
         const rect = e.currentTarget.getBoundingClientRect();
         const x = e.clientX - rect.left;
@@ -45,7 +45,7 @@ export default function EventsHero() {
         falloffStart={1.2}
       />
       
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[90%] md:w-[86%] h-[70%] md:h-[60%] bg-[#120F17] rounded-[20px] border-2 border-[#FF79C6] flex flex-col items-center justify-center text-white text-center z-[6] p-4 md:p-8">
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[90%] md:w-[86%] h-[70%] md:h-[60%] bg-black rounded-[20px] border-2 border-[#FF79C6] flex flex-col items-center justify-center text-white text-center z-[6] p-4 md:p-8">
         <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold font-display mb-4">Discover Events</h1>
         <p className="text-lg md:text-xl text-gray-300 max-w-2xl">
           Join us for tech talks, hackathons, and workshops designed to help you learn and grow.

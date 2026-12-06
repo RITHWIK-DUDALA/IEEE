@@ -102,7 +102,7 @@ export default function EventsPage() {
       <EventsHeroFull />
       
       {/* CONNECTED SCROLL PANEL WRAPPER */}
-      <div id="events-section" className="relative w-[95%] md:w-[90%] mx-auto z-[5] rounded-t-[32px] md:rounded-t-[52px] border-t border-l border-r border-[rgba(0,136,255,0.8)] bg-[rgba(14,11,25,0.92)] -mt-6 md:-mt-[120px] pt-12 pb-24 px-6 md:px-12"
+      <div id="events-section" className="relative w-[95%] md:w-[90%] mx-auto z-[5] rounded-t-[32px] md:rounded-t-[52px] border-t border-l border-r border-[rgba(0,136,255,0.8)] bg-black/95 -mt-6 md:-mt-[120px] pt-12 pb-24 px-6 md:px-12"
            style={{ backgroundImage: 'radial-gradient(circle, rgba(0,136,255,0.22) 1.5px, transparent 1.5px)', backgroundSize: '45px 45px', backgroundPosition: 'center top' }}>
         
         {/* Horizontal Flare on intersection */}

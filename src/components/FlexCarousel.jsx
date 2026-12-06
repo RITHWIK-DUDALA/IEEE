@@ -276,14 +276,15 @@ const FlexCarousel = ({
   followCursor,
   squeeze = 0.2,
   focusOnClick = true,
-  autoplay = false,
+  autoplay = /** @type {boolean | 'drift'} */ (false),
+  autoplaySpeed = 115,
   interval = 4,
   captions = true,
   captureWheel = true,
-  onChange,
-  onSelect,
+  onChange = /** @type {((index: number) => void) | undefined} */ (undefined),
+  onSelect = /** @type {((item: any, index: number) => void) | undefined} */ (undefined),
   className = '',
-  style
+  style = /** @type {import('react').CSSProperties | undefined} */ (undefined)
 }) => {
   const containerRef = useRef(null);
   const settingsRef = useRef(null);
@@ -322,6 +323,7 @@ const FlexCarousel = ({
       squeeze,
       focusOnClick,
       autoplay,
+      autoplaySpeed,
       interval,
       captureWheel
     };
@@ -424,6 +426,8 @@ const FlexCarousel = ({
     let vel = 0;
     let goal = 0;
     let mode = 'spring';
+    let drifting = false;
+    let driftVel = 0;
     let wheelAt = 0;
     let raf = 0;
     let last = performance.now();
@@ -752,25 +756,53 @@ const FlexCarousel = ({
         goal = snapPoint(m, goal);
         mode = 'spring';
       }
-      if (!pointer.dragging) {
-        const spinning = introState.running && introState.kind === 'spin';
-        const stiffness = spinning ? 9 : mode === 'wheel' ? 80 : 55;
-        const damping = 2 * Math.sqrt(stiffness);
-        const steps = Math.ceil(dt / (1 / 240));
-        const h = dt / steps;
-        for (let i = 0; i < steps; i++) {
-          const acc = stiffness * (goal - pos) - damping * vel;
-          vel += acc * h;
-          pos += vel * h;
+      const canDrift =
+        s.autoplay === 'drift' &&
+        !reducedMotion &&
+        introState.done &&
+        focus.target === 0 &&
+        focus.t < 0.01 &&
+        !pointer.down &&
+        !pointer.dragging &&
+        mode === 'spring' &&
+        now - interactedAt > 1000;
+
+      if (canDrift && (drifting || Math.abs(goal - pos) < 2)) {
+        drifting = true;
+        const targetDrift = s.autoplaySpeed ?? 115;
+        driftVel += (targetDrift - driftVel) * (1 - Math.exp(-dt * 4.5));
+        pos += driftVel * dt;
+        goal = pos;
+        vel = driftVel;
+        animating = true;
+      } else {
+        if (drifting) {
+          drifting = false;
+          driftVel = 0;
+          if (!pointer.dragging && mode === 'spring') {
+            goal = pos;
+          }
         }
-        if (Math.abs(goal - pos) < 0.05 && Math.abs(vel) < 0.5) {
-          pos = goal;
-          vel = 0;
+        if (!pointer.dragging) {
+          const spinning = introState.running && introState.kind === 'spin';
+          const stiffness = spinning ? 9 : mode === 'wheel' ? 80 : 55;
+          const damping = 2 * Math.sqrt(stiffness);
+          const steps = Math.ceil(dt / (1 / 240));
+          const h = dt / steps;
+          for (let i = 0; i < steps; i++) {
+            const acc = stiffness * (goal - pos) - damping * vel;
+            vel += acc * h;
+            pos += vel * h;
+          }
+          if (Math.abs(goal - pos) < 0.05 && Math.abs(vel) < 0.5) {
+            pos = goal;
+            vel = 0;
+          } else {
+            animating = true;
+          }
         } else {
           animating = true;
         }
-      } else {
-        animating = true;
       }
 
       if (Math.abs(pos) > m.loop * 8) {
@@ -793,7 +825,7 @@ const FlexCarousel = ({
       }
 
       if (
-        s.autoplay &&
+        s.autoplay === true &&
         !reducedMotion &&
         introState.done &&
         focus.target === 0 &&

@@ -316,6 +316,14 @@ export const LaserFlow: React.FC<Props> = ({
 
   useEffect(() => {
     const mount = mountRef.current!;
+    // Reset cached dimensions on each mount so StrictMode remounts re-initialize canvas size & iResolution
+    lastSizeRef.current = { width: 0, height: 0, dpr: 0 };
+    pausedRef.current = document.hidden;
+    inViewRef.current = true;
+    fpsSamplesRef.current = [];
+    lastFpsCheckRef.current = performance.now();
+    emaDtRef.current = 16.7;
+
     const renderer = new THREE.WebGLRenderer({
       antialias: false,
       alpha: false,

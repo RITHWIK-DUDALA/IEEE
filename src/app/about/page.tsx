@@ -42,7 +42,7 @@ const storyFrames = [
 
 export default function AboutPage() {
   return (
-    <div className="min-h-screen bg-[#0a0a0a] text-[#EAEAEA] selection:bg-[#B96CFF]/30 relative">
+    <div className="min-h-screen bg-black text-[#EAEAEA] selection:bg-[#B96CFF]/30 relative">
       
       {/* Global Noise Overlay for that cinematic/vintage aesthetic */}
       <div 
@@ -59,7 +59,7 @@ export default function AboutPage() {
             alt="Abstract dark landscape" 
             className="w-full h-full object-cover opacity-40 scale-105 transform origin-center animate-pulse duration-[10000ms]"
           />
-          <div className="absolute inset-0 bg-gradient-to-b from-[#0a0a0a]/40 via-transparent to-[#0a0a0a]"></div>
+          <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-transparent to-black"></div>
         </div>
 
         <div className="relative z-10 text-center px-4 max-w-4xl mx-auto flex flex-col items-center">
@@ -136,7 +136,7 @@ export default function AboutPage() {
       </section>
 
       {/* Footer Manifesto Section */}
-      <section className="py-32 px-4 relative overflow-hidden border-t border-white/5 bg-[#050505]">
+      <section className="py-32 px-4 relative overflow-hidden border-t border-white/5 bg-black">
         <div className="max-w-3xl mx-auto text-center relative z-10">
           <h2 className="text-4xl md:text-6xl font-serif mb-8 text-white" style={{ fontFamily: 'Georgia, serif' }}>
             Ready to <span className="italic text-[#B96CFF]">create</span> with us?

@@ -23,10 +23,9 @@ export default function NexoraRulesDownload() {
   return (
     <section className="w-full mb-16" id="nexora-rules">
       {/* Container Card */}
-      <div className="relative rounded-2xl bg-gradient-to-b from-[#13111C]/90 to-[#0A0910]/95 border border-[#B96CFF]/30 p-6 sm:p-8 md:p-10 backdrop-blur-xl shadow-[0_0_50px_rgba(185,108,255,0.08)] overflow-hidden">
+      <div className="relative rounded-2xl bg-black/95 border border-[#B96CFF]/30 p-6 sm:p-8 md:p-10 backdrop-blur-xl shadow-[0_0_50px_rgba(0,0,0,0.6)] overflow-hidden">
         
         {/* Subtle Ambient Glow */}
-        <div className="absolute top-0 right-0 w-96 h-96 bg-[radial-gradient(circle,rgba(185,108,255,0.12)_0%,transparent_70%)] pointer-events-none" />
         <div className="absolute bottom-0 left-0 w-72 h-72 bg-[radial-gradient(circle,rgba(0,229,255,0.08)_0%,transparent_70%)] pointer-events-none" />
 
         {/* Top Header Row */}

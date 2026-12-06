@@ -9,10 +9,9 @@ export const metadata: Metadata = {
 
 export default function ProblemStatementsPage() {
   return (
-    <div className="min-h-screen bg-[#050505] text-white pt-28 pb-24 relative overflow-hidden">
+    <div className="min-h-screen bg-black text-white pt-28 pb-24 relative overflow-hidden">
       {/* Background glow effects */}
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[80%] h-[500px] bg-[radial-gradient(ellipse_at_center,rgba(0,229,255,0.07)_0%,transparent_70%)] pointer-events-none" />
-      <div className="absolute top-[20%] left-[-10%] w-[400px] h-[400px] bg-[radial-gradient(circle,rgba(185,108,255,0.05)_0%,transparent_70%)] pointer-events-none" />
       <div className="absolute top-[30%] right-[-10%] w-[400px] h-[400px] bg-[radial-gradient(circle,rgba(255,184,0,0.04)_0%,transparent_70%)] pointer-events-none" />
 
       <div className="container mx-auto px-6 max-w-7xl relative z-10">

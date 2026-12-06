@@ -2,7 +2,8 @@
 
 import { useState } from 'react';
 import { teamData, SocietyType } from "@/data/team";
-import { Users, Award, ShieldCheck } from "lucide-react";
+import CircularCarousel from "@/components/CircularCarousel";
+import { getAvatarDataUrl } from "@/lib/avatar";
 
 const SOCIETIES: SocietyType[] = ['SB', 'WIE', 'CS', 'PES', 'ComSoc', 'SPS', 'IAS', 'CASS', 'IES', 'CIS'];
 
@@ -10,23 +11,6 @@ export default function TeamView() {
   const [activeSociety, setActiveSociety] = useState<SocietyType>('CS');
 
   const filteredTeam = teamData.filter(m => m.society === activeSociety);
-
-  const getRoleStyle = (role: string) => {
-    const r = role.toLowerCase();
-    if (r.includes('chair') && !r.includes('vice')) {
-      return 'bg-[#FFB800]/10 text-[#FFE082] border-[#FFB800]/30';
-    }
-    if (r.includes('vice chair')) {
-      return 'bg-[#00E5FF]/10 text-[#80D8FF] border-[#00E5FF]/30';
-    }
-    if (r.includes('secretary')) {
-      return 'bg-[#B96CFF]/10 text-[#D8B4FE] border-[#B96CFF]/30';
-    }
-    if (r.includes('treasurer')) {
-      return 'bg-emerald-500/10 text-emerald-300 border-emerald-500/30';
-    }
-    return 'bg-sky-500/10 text-sky-300 border-sky-500/30';
-  };
 
   return (
     <div className="pb-24">
@@ -57,20 +41,21 @@ export default function TeamView() {
           ))}
         </div>
 
-        {/* Content Layout: Code Terminal (Left) + Executive Directory (Right) - Zero Images */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start w-full mt-10 mb-8">
+        {/* Content Layout: Code Terminal (Left 60%) + 3D Carousel (Right 40%) */}
+        <div className="flex flex-col lg:flex-row gap-8 items-start w-full mt-10 mb-8">
           
-          {/* Terminal (Left 7 cols) */}
-          <div className="lg:col-span-7 w-full">
-            <div className="w-full bg-[#0d0d0d] rounded-2xl overflow-hidden border border-[#222] shadow-2xl h-[560px] flex flex-col">
-              <div className="flex items-center gap-2 px-4 py-3 bg-[#161616] border-b border-[#222]">
+          {/* Terminal (Left 60%) */}
+          <div className="w-full lg:flex-1 min-w-0 relative">
+            <div className="absolute -inset-1 bg-gradient-to-br from-white/[0.12] via-transparent to-white/[0.06] rounded-3xl blur-2xl pointer-events-none opacity-60" />
+            <div className="relative z-10 w-full bg-white/[0.06] backdrop-blur-2xl rounded-2xl overflow-hidden border border-white/20 shadow-[0_24px_64px_rgba(0,0,0,0.85),inset_0_1px_1px_rgba(255,255,255,0.22),inset_0_-1px_1px_rgba(255,255,255,0.06)] h-[560px] flex flex-col">
+              <div className="flex items-center gap-2 px-4 py-3 bg-white/[0.06] border-b border-white/15 backdrop-blur-xl">
                 <div className="w-3 h-3 rounded-full bg-[#FF5F56]"></div>
                 <div className="w-3 h-3 rounded-full bg-[#FFBD2E]"></div>
                 <div className="w-3 h-3 rounded-full bg-[#27C93F]"></div>
-                <div className="ml-4 text-xs font-mono text-gray-500">~/ieee-{activeSociety.toLowerCase()}/team_2026.json</div>
+                <div className="ml-4 text-xs font-mono text-gray-300/80">~/ieee-{activeSociety.toLowerCase()}/team_2026.json</div>
               </div>
               
-              <div className="flex-1 p-6 md:p-8 font-mono text-sm md:text-base leading-relaxed overflow-y-auto text-gray-300">
+              <div className="flex-1 p-6 md:p-8 font-mono text-sm md:text-base leading-relaxed overflow-y-auto text-gray-100 bg-gradient-to-br from-white/[0.05] via-white/[0.015] to-transparent backdrop-blur-xl">
                 <span className="text-[#B96CFF]">const</span> <span className="text-[#FFB3A0]">team2026</span> = [
                 <div className="pl-4 md:pl-8 py-2">
                   {filteredTeam.length === 0 && (
@@ -90,63 +75,49 @@ export default function TeamView() {
             </div>
           </div>
 
-          {/* Executive Committee Directory (Right 5 cols) - Zero Images */}
-          <div className="lg:col-span-5 w-full">
-            <div className="w-full bg-[#0d0d0d]/90 rounded-2xl border border-white/10 p-6 md:p-8 h-[560px] flex flex-col justify-between backdrop-blur-md">
-              <div>
-                <div className="flex items-center justify-between pb-4 border-b border-white/10 mb-6">
-                  <div>
-                    <span className="text-[10px] font-mono tracking-widest uppercase text-[#B96CFF] block mb-1">Executive Board</span>
-                    <h3 className="text-xl font-bold text-white flex items-center gap-2">
-                      <Users className="w-5 h-5 text-[#00E5FF]" />
-                      IEEE {activeSociety} Leaders
-                    </h3>
-                  </div>
-                  <span className="px-3 py-1 rounded-full text-xs font-mono bg-white/5 border border-white/10 text-gray-400">
-                    2026
-                  </span>
-                </div>
-
-                {/* Member Roster List */}
-                <div className="space-y-3 overflow-y-auto pr-1 max-h-[380px]">
-                  {filteredTeam.length === 0 ? (
-                    <div className="p-8 text-center text-gray-500 font-mono text-xs">
-                      No office bearers recorded for IEEE {activeSociety}
-                    </div>
-                  ) : (
-                    filteredTeam.map((member) => (
-                      <div
-                        key={member.name}
-                        className="p-3.5 rounded-xl bg-white/[0.02] border border-white/5 hover:border-white/15 hover:bg-white/[0.04] transition-all flex items-center justify-between group"
-                      >
-                        <div className="flex flex-col">
-                          <span className="text-sm font-semibold text-white group-hover:text-[#00E5FF] transition-colors">
-                            {member.name}
-                          </span>
-                          <span className="text-[11px] text-gray-500 font-mono">
-                            IEEE {member.society} Chapter
-                          </span>
-                        </div>
-                        <span className={`px-2.5 py-1 rounded-full text-[10px] font-mono uppercase tracking-wider font-semibold border ${getRoleStyle(member.role)}`}>
-                          {member.role}
-                        </span>
-                      </div>
-                    ))
-                  )}
-                </div>
+          {/* Team Carousel (Right 40%) */}
+          <div className="w-full lg:w-[40%] flex-shrink-0">
+            {filteredTeam.length > 0 ? (
+              <div className="w-full h-[560px] relative bg-transparent overflow-hidden">
+                <CircularCarousel
+                  key={activeSociety}
+                  items={filteredTeam.map((member) => ({
+                    src: member.image || getAvatarDataUrl(member.name, member.society),
+                    alt: member.name,
+                    title: member.name,
+                    subtitle: member.role
+                  }))}
+                  preset="cylinder"
+                  intro="rise"
+                  cardWidth={260}
+                  aspectRatio={1}
+                  speed={14}
+                  captions={true}
+                  gap={20}
+                  tilt={-5}
+                  curve={1}
+                  perspective={2500}
+                  autoplay="drift"
+                  interval={3}
+                  direction="left"
+                  momentum={0.6}
+                  snap={true}
+                  pauseOnHover={true}
+                  focusOnClick={true}
+                  draggable={true}
+                  parallax={0.3}
+                  stretch={0.5}
+                  fadeColor="#000000"
+                  depthFade={0.55}
+                  innerShade={0.6}
+                  cornerRadius={12}
+                />
               </div>
-
-              {/* Verified Chapter Footer */}
-              <div className="pt-4 border-t border-white/10 flex items-center justify-between text-xs text-gray-400">
-                <span className="flex items-center gap-1.5 font-mono text-[11px]">
-                  <ShieldCheck className="w-4 h-4 text-emerald-400" />
-                  Official Student Branch
-                </span>
-                <span className="font-mono text-[11px] text-white/50">
-                  {filteredTeam.length} Office Bearers
-                </span>
+            ) : (
+              <div className="w-full h-[560px] flex items-center justify-center border border-white/5 bg-white/5 rounded-2xl backdrop-blur-sm">
+                <p className="text-white/60 font-medium text-center px-4">No team members to display.</p>
               </div>
-            </div>
+            )}
           </div>
           
         </div>

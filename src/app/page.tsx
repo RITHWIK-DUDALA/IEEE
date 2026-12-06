@@ -6,13 +6,16 @@ import { CircuitTrace } from "@/components/layout/circuit-trace";
 import PixelBlast from "@/components/PixelBlast";
 import { eventsData } from "@/data/events";
 import ScrollReveal from "@/components/ScrollReveal";
-import TeamPreview from "@/components/TeamPreview";
+import FlexCarousel from "@/components/FlexCarousel";
+import { teamData } from "@/data/team";
+import { getAvatarDataUrl } from "@/lib/avatar";
+import AboutGallerySlider from "@/components/AboutGallerySlider";
 
 export default function Home() {
   return (
     <div className="flex flex-col min-h-screen page-enter">
       {/* 1. Hero */}
-      <section className="relative w-full min-h-screen pt-[120px] pb-16 lg:pt-0 lg:pb-0 lg:h-screen flex flex-col items-center justify-center bg-[#0B0912] overflow-hidden">
+      <section className="relative w-full min-h-screen pt-[120px] pb-16 lg:pt-0 lg:pb-0 lg:h-screen flex flex-col items-center justify-center bg-black overflow-hidden">
         {/* PixelBlast Background with Center Mask */}
         <div className="absolute inset-0 z-0 pointer-events-none" style={{ maskImage: 'radial-gradient(ellipse at center, transparent 20%, black 60%)', WebkitMaskImage: 'radial-gradient(ellipse at center, transparent 20%, black 60%)' }}>
           <PixelBlast
@@ -37,28 +40,11 @@ export default function Home() {
 
         {/* Hero Content */}
         <div className="relative z-10 flex flex-col items-center text-center px-4 w-full max-w-[1200px] mt-4 lg:mt-[72px]">
-          {/* Overline */}
-          <div className="flex items-center justify-center gap-4 mb-6 lg:mb-8 w-full max-w-md py-4" style={{ background: 'radial-gradient(ellipse at center, rgba(11,9,18,0.95) 10%, rgba(11,9,18,0) 70%)' }}>
-            <div className="h-[1px] w-8 md:w-16 bg-[#B9B3CC]/30"></div>
-            <span className="text-[#B9B3CC] text-[10px] md:text-[11px] tracking-[3px] uppercase whitespace-nowrap">IEEE Computer Society • Amrita</span>
-            <div className="h-[1px] w-8 md:w-16 bg-[#B9B3CC]/30"></div>
-          </div>
-          
           {/* Headline */}
-          <h1 className="text-4xl sm:text-5xl md:text-7xl lg:text-[84px] font-bold text-[#F8F7FC] leading-[1.05] tracking-tight mb-5 md:mb-8">
+          <h1 className="text-4xl sm:text-5xl md:text-7xl lg:text-[84px] font-bold text-[#F8F7FC] leading-[1.05] tracking-tight mb-8 md:mb-10">
             Advancing Computing <br />
             for a <span className="text-[#B96CFF]">Better Tomorrow.</span>
           </h1>
-          
-          {/* Sub-label */}
-          <div className="text-[#B9B3CC] text-[10px] md:text-[13px] tracking-[3px] md:tracking-[4px] font-medium mb-5 md:mb-8 uppercase">
-            LEARN · COLLABORATE · INNOVATE · MAKE AN IMPACT
-          </div>
-          
-          {/* Description */}
-          <p className="text-[#B9B3CC] text-base md:text-xl max-w-[700px] leading-relaxed mb-8 md:mb-12">
-            A vibrant community of students, researchers and professionals building technology, creating opportunities, and shaping a better future.
-          </p>
           
           {/* CTA Buttons */}
           <div className="flex flex-col sm:flex-row items-center gap-3 md:gap-4 mb-10 md:mb-16 w-full sm:w-auto">
@@ -92,35 +78,19 @@ export default function Home() {
       </section>
 
       {/* 2. About / Mission */}
-      <section id="about" className="relative w-full py-12 md:py-16 bg-[#0B0912] overflow-hidden flex flex-col text-white border-t border-white/5">
+      <section id="about" className="relative w-full py-16 md:py-24 bg-black overflow-hidden flex flex-col text-white border-t border-white/5">
         
         {/* Background Glowing Orbs */}
         <div className="absolute -bottom-40 -left-40 w-[600px] h-[600px] bg-[#00A3FF] opacity-[0.15] blur-[120px] rounded-full pointer-events-none"></div>
         <div className="absolute -bottom-40 -right-40 w-[600px] h-[600px] bg-[#FF6B4A] opacity-[0.1] blur-[120px] rounded-full pointer-events-none"></div>
-        <div className="absolute top-20 right-40 w-[400px] h-[400px] bg-[#A855F7] opacity-[0.05] blur-[100px] rounded-full pointer-events-none"></div>
 
         {/* Dotted Grid Background */}
         <div className="absolute inset-0 pointer-events-none" style={{ backgroundImage: 'radial-gradient(rgba(255, 255, 255, 0.05) 1.5px, transparent 1.5px)', backgroundSize: '32px 32px' }}></div>
 
-
-        
-        <div className="absolute bottom-10 right-10 flex flex-col items-end pointer-events-none z-10">
-          <div className="text-[#5C667B] text-xs font-mono mb-2"><span className="text-white">02</span> / 05</div>
-          <div className="flex gap-2 text-[10px] tracking-widest font-mono">
-            <span className="text-[#5C667B] hover:text-white cursor-pointer transition-colors">&lt;</span>
-            <span className="text-white hover:text-[#5C667B] cursor-pointer transition-colors">&gt;</span>
-          </div>
-        </div>
-
-        {/* Floating Script Text - hidden on mobile */}
-        <div className="hidden md:block absolute right-[5%] top-[45%] -rotate-[15deg] pointer-events-none opacity-50 z-20">
-          <span className="font-serif italic text-3xl text-[#B9B3CC]" style={{ fontFamily: 'Georgia, serif' }}>Technology<br/>for a better<br/>tomorrow</span>
-        </div>
-
         {/* Main Content Container */}
         <div className="container mx-auto px-6 relative z-10 max-w-[1400px]">
           
-          <div className="flex flex-col lg:flex-row items-center gap-16 lg:gap-8">
+          <div className="flex flex-col lg:flex-row items-center gap-12 lg:gap-12">
             
             {/* Left Column: Copy & CTA */}
             <div className="flex-1 w-full max-w-[600px] pt-12">
@@ -181,106 +151,10 @@ export default function Home() {
               
             </div>
 
-            {/* Right Column: 3D Image Composition - hidden on mobile */}
-            <div className="hidden lg:flex flex-1 w-full relative h-[500px] lg:h-[600px] items-center justify-center mt-12 lg:mt-0" style={{ perspective: '1200px' }}>
-              
-              {/* Floating Text Left */}
-              <div className="hidden lg:flex absolute -left-10 top-[20%] flex-col gap-3 text-[#5C667B] text-[9px] tracking-[4px] font-mono z-20">
-                <span className="hover:text-white transition-colors cursor-default">PEOPLE</span>
-                <span className="hover:text-white transition-colors cursor-default">IDEAS</span>
-                <span className="hover:text-white transition-colors cursor-default">TECHNOLOGY</span>
-                <span className="hover:text-white transition-colors cursor-default">IMPACT</span>
-                <div className="h-10 w-[1px] bg-[#FF6B4A]/50 mt-2 ml-1"></div>
-              </div>
-
-              {/* Floating Text Right */}
-              <div className="hidden lg:flex absolute right-0 top-10 flex-col gap-3 text-[#5C667B] text-[9px] tracking-[4px] font-mono z-20 text-right">
-                <span className="text-[#8E9CB0]">LEARN</span>
-                <span className="text-[#8E9CB0]">COLLABORATE</span>
-                <span className="text-[#8E9CB0]">BUILD</span>
-                <span className="text-[#8E9CB0]">BELONG</span>
-                <div className="h-[1px] w-12 bg-[#FF6B4A]/50 mt-2 ml-auto"></div>
-              </div>
-
-              {/* Back Layer (Cyan Outline) */}
-              <div 
-                className="absolute w-[80%] md:w-[450px] h-[300px] md:h-[350px] bg-white/[0.02] backdrop-blur-md border border-[#00A3FF]/40 rounded-xl transition-transform duration-1000 ease-out z-0"
-                style={{ transform: 'rotateY(-25deg) translateZ(-100px) translateX(-50px) translateY(-30px)' }}
-              ></div>
-
-              {/* Middle Layer (Image Panel) */}
-              <div 
-                className="absolute w-[95%] md:w-[560px] h-[320px] md:h-[380px] bg-[#161320] border border-[#FF6B4A]/60 rounded-xl overflow-hidden shadow-[0_0_50px_rgba(255,107,74,0.15)] z-10 transition-transform duration-1000 ease-out"
-                style={{ transform: 'rotateY(-15deg) translateZ(50px) translateX(20px)' }}
-              >
-                {/* Image placeholder */}
-                <div className="absolute inset-0 bg-gradient-to-br from-[#101015] to-[#1A1A24]">
-                  <img src="https://images.unsplash.com/photo-1541339907198-e08756dedf3f?q=80&w=2070&auto=format&fit=crop" alt="Campus Building" className="w-full h-full object-cover mix-blend-screen opacity-80" />
-                </div>
-                
-                {/* Overlaid Logo */}
-                <div className="absolute inset-0 flex flex-col items-center justify-center opacity-90 drop-shadow-2xl">
-                   <div className="text-[#FFB3A0] font-light tracking-[10px] text-lg md:text-xl mb-4">AMRITA</div>
-                   <div className="flex items-center gap-3">
-                     <img src="/cs.webp" alt="IEEE CS Logo" className="w-10 h-10 md:w-12 md:h-12 rounded-sm" />
-                     <div className="flex flex-col">
-                       <span className="text-[10px] md:text-xs leading-none text-white/80">IEEE</span>
-                       <span className="text-base md:text-lg leading-none font-medium text-white">Computer Society</span>
-                     </div>
-                   </div>
-                </div>
-              </div>
-
-              {/* Front Layer (Blurred accent pane) */}
-              <div 
-                className="absolute w-[180px] md:w-[200px] h-[250px] md:h-[300px] bg-gradient-to-b from-white/10 to-transparent backdrop-blur-md border border-white/20 rounded-xl z-20 transition-transform duration-1000 ease-out hidden sm:block"
-                style={{ transform: 'rotateY(-5deg) translateZ(150px) translateX(-60px) translateY(60px)' }}
-              ></div>
-
+            {/* Right Column: Sliding Photo Gallery */}
+            <div className="flex-1 w-full min-w-0">
+              <AboutGallerySlider />
             </div>
-          </div>
-
-          {/* Bottom Features Bar */}
-          <div className="hidden md:flex mt-20 w-full max-w-[1200px] mx-auto bg-white/[0.03] backdrop-blur-xl border border-white/10 rounded-[30px] p-6 lg:p-8 flex-col md:flex-row justify-between items-center gap-8 relative z-20 shadow-2xl">
-            
-            <div className="flex items-center justify-center md:justify-start gap-5 flex-1 w-full">
-              <div className="w-12 h-12 rounded-full border border-[#FF6B4A]/30 flex items-center justify-center text-[#FF6B4A] bg-[#FF6B4A]/10">
-                <Users className="w-5 h-5" />
-              </div>
-              <div>
-                <h4 className="text-white font-medium mb-1">Learn</h4>
-                <p className="text-[#8E9CB0] text-sm">From peers and experts</p>
-              </div>
-            </div>
-
-            <div className="hidden md:block w-[1px] h-12 bg-white/10"></div>
-            <div className="block md:hidden h-[1px] w-full bg-white/10"></div>
-
-            <div className="flex items-center justify-center gap-5 flex-1 w-full">
-              <div className="w-12 h-12 rounded-full border border-[#00A3FF]/30 flex items-center justify-center text-[#00A3FF] bg-[#00A3FF]/10">
-                <div className="w-5 h-5 border-[1.5px] border-current rotate-45 flex items-center justify-center">
-                   <div className="w-2 h-2 border-[1.5px] border-current rotate-45"></div>
-                </div>
-              </div>
-              <div>
-                <h4 className="text-white font-medium mb-1">Build</h4>
-                <p className="text-[#8E9CB0] text-sm">Through real projects</p>
-              </div>
-            </div>
-
-            <div className="hidden md:block w-[1px] h-12 bg-white/10"></div>
-            <div className="block md:hidden h-[1px] w-full bg-white/10"></div>
-
-            <div className="flex items-center justify-center md:justify-end gap-5 flex-1 w-full">
-              <div className="w-12 h-12 rounded-full border border-[#FBBF24]/30 flex items-center justify-center text-[#FBBF24] bg-[#FBBF24]/10">
-                <Globe className="w-5 h-5" />
-              </div>
-              <div>
-                <h4 className="text-white font-medium mb-1">Belong</h4>
-                <p className="text-[#8E9CB0] text-sm">To a global network</p>
-              </div>
-            </div>
-
           </div>
 
         </div>
@@ -288,7 +162,7 @@ export default function Home() {
 
 
       {/* 5. Team Preview */}
-      <section className="py-24 md:py-32 bg-[#0B0912] border-t border-white/5 text-white relative overflow-hidden">
+      <section className="py-24 md:py-32 bg-black border-t border-white/5 text-white relative overflow-hidden">
         <div className="absolute -left-20 top-40 w-[300px] h-[300px] bg-[#10B981] opacity-[0.05] blur-[100px] rounded-full pointer-events-none"></div>
         <CircuitTrace className="top-1/2 -translate-y-1/2 opacity-20 text-[#00A3FF]" />
         <div className="container mx-auto px-4 relative z-10">
@@ -299,9 +173,44 @@ export default function Home() {
             </p>
           </ScrollReveal>
 
-          {/* Interactive Code Terminal (Zero Images) */}
-          <div className="w-full mt-10">
-            <TeamPreview />
+          {/* Interactive Carousel */}
+          <div className="w-full h-[600px] relative mt-12 bg-transparent overflow-hidden rounded-2xl">
+            <FlexCarousel
+              items={[...teamData].sort((a, b) => {
+                const order = ['SB', 'CS', 'WIE', 'PES', 'ComSoc', 'SPS', 'IAS', 'CASS', 'IES', 'CIS'];
+                const idxA = order.indexOf(a.society);
+                const idxB = order.indexOf(b.society);
+                return (idxA === -1 ? 99 : idxA) - (idxB === -1 ? 99 : idxB);
+              }).map((member) => ({
+                src: member.image || getAvatarDataUrl(member.name, member.society),
+                alt: member.name,
+                title: member.name,
+                subtitle: `${member.role} (${member.society})`
+              }))}
+              preset="liquid"
+              intro="rise"
+              cardHeight={0.6}
+              gap={16}
+              squeeze={0.1}
+              focusOnClick
+              captions
+              fit="portrait"
+              radius={8}
+              lensWidth={1.1}
+              lensHeight={1.1}
+              tilt={62}
+              roundness={1}
+              bend={0.34}
+              reach={0.38}
+              curl="twist"
+              dispersion={0.45}
+              liquid={0}
+              followCursor={false}
+              autoplay="drift"
+              autoplaySpeed={115}
+              interval={4}
+              captureWheel
+            />
           </div>
 
           <div className="text-center mt-10">

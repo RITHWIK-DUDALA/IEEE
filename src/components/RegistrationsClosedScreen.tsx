@@ -36,7 +36,7 @@ export default function RegistrationsClosedScreen({
   };
 
   return (
-    <div className="min-h-screen pt-28 pb-20 relative overflow-hidden bg-[#08070F] text-white flex flex-col items-center justify-center px-4 sm:px-6">
+    <div className="min-h-screen pt-28 pb-20 relative overflow-hidden bg-black text-white flex flex-col items-center justify-center px-4 sm:px-6">
       {/* Ambient background glows */}
       <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[500px] bg-[radial-gradient(ellipse_at_center,rgba(244,63,94,0.12)_0%,rgba(0,229,255,0.06)_45%,transparent_75%)] pointer-events-none blur-3xl" />
       <div className="absolute inset-0 bg-[radial-gradient(#ffffff08_1px,transparent_1px)] [background-size:32px_32px] pointer-events-none opacity-40" />

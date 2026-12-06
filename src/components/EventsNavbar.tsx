@@ -9,7 +9,7 @@ export default function EventsNavbar() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   return (
     <>
-    <header className="absolute top-0 left-0 right-0 z-50 flex items-center justify-center w-full" style={{ height: "clamp(72px, 6.3vw, 104px)", backgroundColor: "rgba(9, 8, 17, 0.88)", backdropFilter: "blur(16px)", borderBottom: "1px solid rgba(180, 150, 220, 0.12)" }}>
+    <header className="absolute top-0 left-0 right-0 z-50 flex items-center justify-center w-full" style={{ height: "clamp(72px, 6.3vw, 104px)", backgroundColor: "rgba(0, 0, 0, 0.88)", backdropFilter: "blur(16px)", borderBottom: "1px solid rgba(255, 255, 255, 0.08)" }}>
       <div className="w-full max-w-[1560px] mx-auto px-6 md:px-[60px] xl:px-[40px] h-full flex items-center justify-between relative z-10">
         
         {/* Left: Logo */}
@@ -55,7 +55,7 @@ export default function EventsNavbar() {
 
       {/* Mobile Menu Overlay */}
       {isMobileMenuOpen && (
-        <div className="fixed inset-0 z-[60] bg-[#0B0912]/95 backdrop-blur-md flex flex-col pt-32 px-6 lg:hidden animate-in fade-in duration-200">
+        <div className="fixed inset-0 z-[60] bg-black/95 backdrop-blur-md flex flex-col pt-32 px-6 lg:hidden animate-in fade-in duration-200">
           <button 
             className="absolute top-6 right-6 text-white p-2 z-[70]"
             onClick={() => setIsMobileMenuOpen(false)}

@@ -19,7 +19,7 @@ export function Header() {
 
   return (
     <>
-    <header className={`fixed top-0 left-0 w-full z-50 flex items-center justify-center h-[68px] lg:h-[76px] transition-all duration-300 ${scrolled ? 'bg-[#0B0912]/90 backdrop-blur-md border-b border-white/5' : 'bg-transparent'}`}>
+    <header className={`fixed top-0 left-0 w-full z-50 flex items-center justify-center h-[68px] lg:h-[76px] transition-all duration-300 ${scrolled ? 'bg-black/90 backdrop-blur-md border-b border-white/5' : 'bg-transparent'}`}>
       <div className="w-full max-w-[1400px] h-full px-6 md:px-10 flex items-center justify-between relative z-10">
         
         {/* Left: Logo */}
@@ -66,7 +66,7 @@ export function Header() {
 
       {/* Mobile Menu Overlay */}
       {isMobileMenuOpen && (
-        <div className="fixed inset-0 z-[60] bg-[#0B0912]/95 backdrop-blur-md flex flex-col pt-32 px-6 lg:hidden animate-in fade-in duration-200">
+        <div className="fixed inset-0 z-[60] bg-black/95 backdrop-blur-md flex flex-col pt-32 px-6 lg:hidden animate-in fade-in duration-200">
           <button 
             className="absolute top-6 right-6 text-white p-2 z-[70]"
             onClick={() => setIsMobileMenuOpen(false)}

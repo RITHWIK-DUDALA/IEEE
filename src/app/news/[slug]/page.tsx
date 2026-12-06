@@ -29,8 +29,8 @@ export default async function NewsDetailPage({ params }: { params: Promise<{ slu
 
   return (
     <article className="pb-24">
-      <div className="bg-[var(--color-navy)] text-white pt-12 pb-24 px-4 relative overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-br from-[var(--color-navy)] to-[var(--color-brand-primary)] opacity-50 pointer-events-none" />
+      <div className="bg-black text-white pt-12 pb-24 px-4 relative overflow-hidden">
+        <div className="absolute inset-0 bg-gradient-to-br from-black to-neutral-950 opacity-50 pointer-events-none" />
         <div className="container mx-auto relative z-10">
           <Link href="/news" className="inline-flex items-center text-sm font-medium text-white/70 hover:text-white mb-8 transition-colors">
             <ArrowLeft className="w-4 h-4 mr-2" /> Back to News

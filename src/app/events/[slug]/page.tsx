@@ -106,7 +106,7 @@ export default function EventDetailedPage() {
   }
 
   return (
-    <div className="min-h-screen pt-32 pb-24 relative overflow-hidden bg-[#0A0910]">
+    <div className="min-h-screen pt-32 pb-24 relative overflow-hidden bg-black">
       {/* Background glow */}
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[80%] h-[500px] bg-[radial-gradient(ellipse_at_center,rgba(0,229,255,0.08)_0%,transparent_70%)] pointer-events-none"></div>
 

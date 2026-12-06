@@ -1,11 +1,11 @@
 @import "tailwindcss";
 
 @theme inline {
-  --color-bg: #0B0912;
+  --color-bg: #000000;
   --color-ink: #FFFFFF;
   --color-ink-muted: #8E9CB0;
   --color-brand-primary: #B96CFF;
-  --color-navy: #171020;
+  --color-navy: #000000;
   --color-signal-teal: #A96CF4;
   --color-border: rgba(255, 255, 255, 0.1);
   --color-surface: rgba(255, 255, 255, 0.03);
@@ -15,13 +15,13 @@
   --font-mono: var(--font-ibm-plex-mono);
 }
 
-/* ─── Smooth Scrolling ─────────────────────────────────── */
+/* ─── Scrolling ────────────────────────────────────────── */
 html {
-  scroll-behavior: smooth;
+  scroll-behavior: auto;
 }
 
 body {
-  background-color: #0B0912;
+  background-color: #000000;
   color: #FFFFFF;
 }
 

@@ -68,7 +68,7 @@ export default function HackathonsPage() {
   );
 
   return (
-    <div className="flex flex-col min-h-screen bg-[#050505]">
+    <div className="flex flex-col min-h-screen bg-black">
       {/* Hero Section */}
       <div className="relative w-full min-h-screen flex flex-col items-center justify-center overflow-hidden">
         <div className="absolute inset-0 z-0 opacity-100 pointer-events-none">

@@ -183,9 +183,9 @@ const CircularCarousel = ({
   cardWidth = 220,
   aspectRatio = 1,
   gap = 25,
-  curve,
-  tilt,
-  perspective,
+  curve = /** @type {number | undefined} */ (undefined),
+  tilt = /** @type {number | undefined} */ (undefined),
+  perspective = /** @type {number | undefined} */ (undefined),
   autoplay = 'drift',
   speed = 14,
   interval = 3,
@@ -202,10 +202,10 @@ const CircularCarousel = ({
   innerShade = 0.6,
   cornerRadius = 12,
   captions = false,
-  onChange,
-  onItemClick,
+  onChange = /** @type {((index: number) => void) | undefined} */ (undefined),
+  onItemClick = /** @type {((item: any, index: number) => void) | undefined} */ (undefined),
   className = '',
-  style
+  style = /** @type {import('react').CSSProperties | undefined} */ (undefined)
 }) => {
   const incoming = items && items.length ? items : DEFAULT_ITEMS;
   const [list, setList] = useState(incoming);

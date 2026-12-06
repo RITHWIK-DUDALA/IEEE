@@ -19,7 +19,7 @@ export default async function NewsPage() {
   const posts = await getPublishedPosts();
 
   return (
-    <div className="min-h-screen bg-[#0B0912] text-white pb-24 relative overflow-hidden">
+    <div className="min-h-screen bg-black text-white pb-24 relative overflow-hidden">
       {/* Background Glowing Orbs */}
       <div className="absolute top-20 right-20 w-[400px] h-[400px] bg-[#00A3FF] opacity-[0.05] blur-[100px] rounded-full pointer-events-none"></div>
 

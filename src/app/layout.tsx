@@ -21,6 +21,8 @@ const ibmPlexMono = IBM_Plex_Mono({
 import { ConditionalHeader } from "@/components/layout/ConditionalHeader";
 import { ConditionalFooter } from "@/components/layout/ConditionalFooter";
 import { CookieBanner } from "@/components/ui/cookie-banner";
+import { SmoothScroll } from "@/components/SmoothScroll";
+import { PageTransition } from "@/components/PageTransition";
 
 export const metadata: Metadata = {
   title: "Organization",
@@ -37,10 +39,9 @@ export default function RootLayout({
       lang="en"
       className={`${inter.variable} ${spaceGrotesk.variable} ${ibmPlexMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col font-sans bg-[#0B0912] text-white relative">
-        {/* Global Background Orb */}
-        <div className="fixed top-0 left-1/2 -translate-x-1/2 w-[700px] h-[400px] bg-[radial-gradient(ellipse_at_center,rgba(185,108,255,0.08)_0%,transparent_70%)] pointer-events-none z-0" />
-        
+      <body className="min-h-full flex flex-col font-sans bg-black text-white relative">
+        <SmoothScroll />
+        <PageTransition />
         <div className="relative z-10 flex flex-col min-h-screen">
           <ConditionalHeader />
           <main className="flex-1 relative">
