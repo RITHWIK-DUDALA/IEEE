@@ -25,7 +25,7 @@ export default function EventsNavbar() {
 
         {/* Center: Navigation */}
         <nav className="hidden lg:flex items-center gap-[44px] xl:gap-[52px]">
-          {["Home", "About", "Events", "Hackathons", "Initiatives", "Resources", "Team"].map((item) => {
+          {["Home", "About", "Events", "Hackathons", "Resources", "Team"].map((item) => {
             const isActive = item === "Events";
             return (
               <Link 
@@ -63,7 +63,7 @@ export default function EventsNavbar() {
             <X className="w-8 h-8" />
           </button>
           <nav className="flex flex-col gap-8 items-center text-center mt-12">
-            {["Home", "About", "Events", "Hackathons", "Initiatives", "Resources", "Team"].map((item) => (
+            {["Home", "About", "Events", "Hackathons", "Resources", "Team"].map((item) => (
               <Link
                 key={item}
                 href={item === "Home" ? "/" : item === "About" ? "/#about" : `/${item.toLowerCase()}`}

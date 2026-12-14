@@ -1,4 +1,5 @@
 import { Metadata } from "next";
+import Link from "next/link";
 import ProblemStatementsView from "@/components/ProblemStatementsView";
 import StrokeText from "@/components/StrokeText";
 
@@ -50,12 +51,12 @@ export default function ProblemStatementsPage() {
               <span>Download Official Nexora Rules (.docx)</span>
               <span className="text-[10px] opacity-70">35 KB</span>
             </a>
-            <a
+            <Link
               href="/resources"
               className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white/[0.04] border border-white/10 text-xs font-mono text-gray-300 hover:text-white hover:bg-white/[0.08] transition-all"
             >
               <span>Resources Hub &rarr;</span>
-            </a>
+            </Link>
           </div>
         </div>
 

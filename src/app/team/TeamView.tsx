@@ -44,8 +44,8 @@ export default function TeamView() {
         {/* Content Layout: Code Terminal (Left 60%) + 3D Carousel (Right 40%) */}
         <div className="flex flex-col lg:flex-row gap-8 items-start w-full mt-10 mb-8">
           
-          {/* Terminal (Left 60%) */}
-          <div className="w-full lg:flex-1 min-w-0 relative">
+          {/* Terminal (Left 60%, hidden on mobile) */}
+          <div className="hidden lg:block w-full lg:flex-1 min-w-0 relative">
             <div className="absolute -inset-1 bg-gradient-to-br from-white/[0.12] via-transparent to-white/[0.06] rounded-3xl blur-2xl pointer-events-none opacity-60" />
             <div className="relative z-10 w-full bg-white/[0.06] backdrop-blur-2xl rounded-2xl overflow-hidden border border-white/20 shadow-[0_24px_64px_rgba(0,0,0,0.85),inset_0_1px_1px_rgba(255,255,255,0.22),inset_0_-1px_1px_rgba(255,255,255,0.06)] h-[560px] flex flex-col">
               <div className="flex items-center gap-2 px-4 py-3 bg-white/[0.06] border-b border-white/15 backdrop-blur-xl">

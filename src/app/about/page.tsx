@@ -1,4 +1,5 @@
 import React from 'react';
+import Link from 'next/link';
 
 export const metadata = {
   title: "About | IEEE CS Storyboard",
@@ -144,9 +145,9 @@ export default function AboutPage() {
           <p className="text-white/50 font-serif italic mb-12 text-lg">
             "Bridging the gap between online and offline, where real bonds are forged and nurtured."
           </p>
-          <button className="px-8 py-3 rounded-full bg-white text-black font-mono text-xs uppercase tracking-widest hover:bg-[#B96CFF] hover:text-white transition-colors duration-300">
+          <Link href="/events" className="inline-block px-8 py-3 rounded-full bg-white text-black font-mono text-xs uppercase tracking-widest hover:bg-[#B96CFF] hover:text-white transition-colors duration-300">
             Join the Community &#8599;
-          </button>
+          </Link>
         </div>
       </section>
 

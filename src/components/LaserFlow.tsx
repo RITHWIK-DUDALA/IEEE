@@ -410,7 +410,8 @@ export const LaserFlow: React.FC<Props> = ({
     mesh.frustumCulled = false;
     scene.add(mesh);
 
-    const clock = new THREE.Clock();
+    const timer = new THREE.Timer();
+    timer.connect(document);
     let prevTime = 0;
     let fade = 0;
     let hasFadedLocal = false;
@@ -532,11 +533,12 @@ export const LaserFlow: React.FC<Props> = ({
       lastFpsCheckRef.current = now;
     };
 
-    const animate = () => {
+    const animate = (now?: number) => {
       raf = requestAnimationFrame(animate);
       if (pausedRef.current || !inViewRef.current) return;
 
-      const t = clock.getElapsedTime();
+      timer.update(now);
+      const t = timer.getElapsed();
       const dt = Math.max(0, t - prevTime);
       prevTime = t;
 
@@ -575,6 +577,7 @@ export const LaserFlow: React.FC<Props> = ({
       if (resizeRaf) cancelAnimationFrame(resizeRaf);
 
       ro.disconnect();
+      timer.dispose();
       // io.disconnect();
       document.removeEventListener('visibilitychange', onVis);
       canvas.removeEventListener('pointermove', onMove as any);

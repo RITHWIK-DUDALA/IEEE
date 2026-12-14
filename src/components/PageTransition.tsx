@@ -235,8 +235,8 @@ export function PageTransition() {
     }
 
     const preset = getTransitionPreset(pathname);
-    const holdMs = preset.kind === "spiral" ? 1150 : 1000;
-    const doneMs = holdMs + 500;
+    const holdMs = preset.kind === "spiral" ? 280 : 240;
+    const doneMs = holdMs + 200;
 
     let enterFrame = 0;
     let fadeTimer: ReturnType<typeof setTimeout> | undefined;
@@ -277,14 +277,14 @@ export function PageTransition() {
       <div
         aria-hidden="true"
         style={preset.backdropStyle}
-        className={`fixed inset-0 z-[9990] bg-black pointer-events-auto transition-opacity duration-500 ease-out ${
+        className={`fixed inset-0 z-[9990] bg-black pointer-events-auto transition-opacity duration-200 ease-out ${
           isLeaving ? "opacity-0 pointer-events-none" : "opacity-100"
         }`}
       />
       <div
         aria-hidden="true"
         style={{ mixBlendMode: preset.blendMode }}
-        className={`fixed inset-0 z-[9991] pointer-events-none transition-opacity duration-500 ease-out ${
+        className={`fixed inset-0 z-[9991] pointer-events-none transition-opacity duration-200 ease-out ${
           isLeaving ? "opacity-0" : "opacity-100"
         }`}
       >
@@ -294,7 +294,7 @@ export function PageTransition() {
             colors={preset.colors}
             direction={preset.direction}
             lines={preset.lines}
-            layers={preset.layers}
+            layers={Math.min(preset.layers, 2)}
             twist={preset.twist}
             speed={preset.speed}
             spin={preset.spin}
@@ -303,9 +303,10 @@ export function PageTransition() {
             fade={0.35}
             opacity={1}
             intro={true}
-            introDuration={0.95}
+            introDuration={0.25}
             mouseInteraction={false}
             clickBurst={false}
+            dpr={1}
           />
         ) : (
           <Heatwave
@@ -327,9 +328,10 @@ export function PageTransition() {
             fade={0.35}
             opacity={1}
             intro={true}
-            introDuration={0.95}
+            introDuration={0.25}
             mouseInteraction={false}
             clickWave={false}
+            dpr={1}
           />
         )}
       </div>
